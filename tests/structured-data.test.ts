@@ -7,6 +7,11 @@ test('Person JSON-LD has description, contactPoint and address', () => {
   assert.equal(person['@context'], 'https://schema.org');
   assert.equal(person['@type'], 'Person');
   assert.ok(person.description.length > 50);
+  assert.equal(person.name, 'Akhilesh Rangani');
+  assert.equal(person.givenName, 'Akhilesh');
+  assert.equal(person.familyName, 'Rangani');
+  assert.equal(person.alternateName, 'avi');
+  assert.match(person.description, /^Akhilesh Rangani, who goes by avi/);
   assert.equal(person.contactPoint['@type'], 'ContactPoint');
   assert.ok(person.contactPoint.contactType);
   assert.match(person.contactPoint.email, /@/);

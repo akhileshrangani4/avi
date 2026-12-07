@@ -100,7 +100,7 @@ function post(p: MarkdownPost): string {
 function song(s: Song): string {
   const lines = [
     `# ${s.title}`,
-    `> ${s.meaning}. ${s.status} ${s.meta} by avi.`,
+    `> ${s.meaning}. ${s.status} ${s.meta} by avi (${userData.name}).`,
     s.about,
   ];
   if (s.streamingLinks?.length) {

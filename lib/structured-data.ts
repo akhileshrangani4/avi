@@ -8,6 +8,8 @@ export function personJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: userData.name,
+    givenName: 'Akhilesh',
+    familyName: 'Rangani',
     alternateName: 'avi',
     description: personDescription,
     url: userData.site,

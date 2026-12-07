@@ -11,7 +11,8 @@ export function buildLlmsTxt(posts: MarkdownPost[]): string {
 
   const sections = [
     `# ${userData.name}`,
-    `> Personal site and blog of ${userData.name} (avi). ${personDescription}`,
+    `> Personal site and blog of ${userData.name}. ${personDescription}`,
+    `Name: ${userData.name} is the real name; "avi" is the nickname used throughout. Every mention of avi on this site, including posts, music, and the homepage, refers to ${userData.name}.`,
     `Every page on this site also comes as Markdown: request any URL with \`Accept: text/markdown\`. \`${site}/llms-full.txt\` has the full text of every blog post in one file. This is a personal site, not a product: there is no API, SDK, or MCP server here.`,
 
     `## When to use this site`,

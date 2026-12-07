@@ -46,3 +46,11 @@ test('ends with a single newline and never refers to avi as he/his', () => {
   assert.ok(txt.endsWith('\n') && !txt.endsWith('\n\n'));
   assert.doesNotMatch(txt, /\b(he|his|him)\b/);
 });
+
+test('states the real name and that avi is the same person', () => {
+  assert.ok(blocks[1].includes('Akhilesh Rangani, who goes by avi'));
+  assert.match(
+    txt,
+    /Every mention of avi on this site.*refers to Akhilesh Rangani/
+  );
+});

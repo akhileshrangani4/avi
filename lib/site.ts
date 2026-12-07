@@ -12,7 +12,7 @@ export const hero = {
 // One-line summary of who this site belongs to. Used by the Person JSON-LD,
 // llms.txt, and the about page.
 export const personDescription =
-  'Software engineer and musician in San Francisco. Founding engineer at Charming (previously Tambo AI), building personal software you use with your agents. Writes about developer tools, AI agents, and hackathons.';
+  'Akhilesh Rangani, who goes by avi, is a software engineer and musician in San Francisco. Founding engineer at Charming (previously Tambo AI), building personal software you use with your agents. Writes about developer tools, AI agents, and hackathons.';
 
 export const location = {
   locality: 'San Francisco',

@@ -11,6 +11,7 @@ test('homepage markdown carries the hero, work, projects, posts and contact', ()
   const { status, body } = renderMarkdown([], posts);
   assert.equal(status, 200);
   assert.match(body, /^# Akhilesh Rangani \(avi\)\n/);
+  assert.match(body, /Akhilesh Rangani, who goes by avi/);
   assert.match(body, /software engineer and musician in san francisco/);
   assert.match(body, /\[charming\]\(https:\/\/usecharming\.com\)/);
   assert.match(
@@ -95,4 +96,9 @@ test('copy follows the site style: no em dashes in new pages', () => {
   for (const page of Object.values(staticPages)) {
     assert.doesNotMatch(page.body, /—| - /, page.slug);
   }
+});
+
+test('song pages name the real person behind avi', () => {
+  const { body } = renderMarkdown(['music', songs[0].slug], posts);
+  assert.match(body, /by avi \(Akhilesh Rangani\)/);
 });
