@@ -32,7 +32,7 @@ i also did research at the [gw digital humanities institute](https://gwdhi.org/)
 
 ## elsewhere
 
-you can find my code on [github](${userData.github}), my posts on [twitter](${userData.twitter}), and my work history on [linkedin](${userData.linkedin}). if you want to talk, the [contact page](/contact) has every way to reach me.`,
+you can find my code on [github](${userData.github}), my posts on [x](${userData.x}), and my work history on [linkedin](${userData.linkedin}). if you want to talk, the [contact page](/contact) has every way to reach me.`,
 };
 
 const contact: StaticPage = {
@@ -55,7 +55,7 @@ if you'd rather talk live, [pick a time on my calendar](/calendar).
 ## elsewhere
 
 - github: [akhileshrangani4](${userData.github}). to report a bug in my code, open an issue on the repo.
-- twitter: [@akhileshrangani](${userData.twitter})
+- x: [@akhileshrangani](${userData.x})
 - linkedin: [akhileshrangani](${userData.linkedin})`,
 };
 

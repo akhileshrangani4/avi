@@ -19,6 +19,7 @@ test('Person JSON-LD has description, contactPoint and address', () => {
   assert.equal(person.address.addressLocality, 'San Francisco');
   assert.ok(!('streetAddress' in person.address), 'city only, no street');
   assert.deepEqual(person.sameAs.length, 3);
+  assert.ok(person.sameAs.includes('https://x.com/akhileshrangani'));
   // Survives the round trip it takes into the page.
   assert.deepEqual(JSON.parse(JSON.stringify(person)), person);
 });

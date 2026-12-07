@@ -32,6 +32,6 @@ export function personJsonLd() {
       email: userData.email,
       url: `${userData.site}/contact`,
     },
-    sameAs: [userData.twitter, userData.linkedin, userData.github],
+    sameAs: [userData.x, userData.linkedin, userData.github],
   };
 }

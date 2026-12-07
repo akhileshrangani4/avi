@@ -62,7 +62,7 @@ export default function Page() {
   }));
 
   const connectData = [
-    { name: 'twitter', url: userData.twitter, external: true },
+    { name: 'x', url: userData.x, external: true },
     { name: 'linkedin', url: userData.linkedin, external: true },
     { name: 'github', url: userData.github, external: true },
     { name: 'email', url: `mailto:${userData.email}`, external: true },

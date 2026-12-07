@@ -47,7 +47,7 @@ function home(posts: MarkdownPost[]): string {
   return [
     `# ${userData.name} (avi)`,
     `> ${personDescription}`,
-    hero.description,
+    `${hero.name} ${hero.description}`,
     `## now`,
     workItems.map(item => `- ${segmentsToMarkdown(item.segments)}`).join('\n'),
     `## projects`,
@@ -68,7 +68,7 @@ function home(posts: MarkdownPost[]): string {
     [
       `- email: [${userData.email}](mailto:${userData.email})`,
       `- github: ${userData.github}`,
-      `- twitter: ${userData.twitter}`,
+      `- x: ${userData.x}`,
       `- linkedin: ${userData.linkedin}`,
     ].join('\n'),
   ].join('\n\n');
