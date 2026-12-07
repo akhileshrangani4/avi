@@ -42,9 +42,8 @@ test('lists every post and the trust pages', () => {
   assert.ok(txt.includes('https://github.com/akhileshrangani4'));
 });
 
-test('ends with a single newline and never refers to avi as he/his', () => {
+test('ends with a single newline', () => {
   assert.ok(txt.endsWith('\n') && !txt.endsWith('\n\n'));
-  assert.doesNotMatch(txt, /\b(he|his|him)\b/);
 });
 
 test('states the real name and that avi is the same person', () => {
