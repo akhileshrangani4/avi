@@ -7,6 +7,8 @@ import { WritingSection } from 'app/components/writing-section';
 import { getBlogPosts } from 'app/db/blog';
 import { latestRelease } from 'app/music/songs';
 import { userData } from 'lib/data';
+import { hero, projects, workItems } from 'lib/site';
+import { personJsonLd } from 'lib/structured-data';
 import Image from 'next/image';
 import Link from 'next/link';
 import me from 'public/images/home/me.jpg';
@@ -28,11 +30,7 @@ export default function Page() {
     return 1;
   });
 
-  const heroData = {
-    name: "hey, i'm avi.",
-    description:
-      'software engineer and musician in san francisco. i build developer tools, AI systems, and things that ship. i also write and produce music.',
-  };
+  const heroData = hero;
 
   const photoData = [
     { src: me.src, alt: 'Me' },
@@ -40,80 +38,21 @@ export default function Page() {
     { src: me2.src, alt: 'Washington DC' },
   ];
 
-  const workData = [
-    <p key="charming">
-      founding engineer at{' '}
-      <Badge href="https://usecharming.com" underline={true}>
-        charming
-      </Badge>{' '}
-      (previously{' '}
-      <Badge href="https://tambo.co" underline={true}>
-        tambo ai
-      </Badge>
-      ). personal software you use with your agents.
-    </p>,
-    <p key="gwu">
-      research at{' '}
-      <Badge href="https://gwdhi.org/" underline={true}>
-        gw digital humanities institute
-      </Badge>
-      . built{' '}
-      <Badge href="https://www.teachanything.ai/" underline={true}>
-        teach anything
-      </Badge>{' '}
-      with{' '}
-      <Badge href="https://ajoubin.org" underline={true}>
-        prof. alexa alice joubin
-      </Badge>
-      .
-    </p>,
-    <p key="education">
-      ms computer science,{' '}
-      <Badge href="https://www.gwu.edu/" underline={true}>
-        george washington university
-      </Badge>
-      .
-    </p>,
-  ];
+  const workData = workItems.map(item => (
+    <p key={item.key}>
+      {item.segments.map((segment, index) =>
+        typeof segment === 'string' ? (
+          segment
+        ) : (
+          <Badge key={index} href={segment.href} underline={true}>
+            {segment.text}
+          </Badge>
+        )
+      )}
+    </p>
+  ));
 
-  const projectsData = [
-    {
-      title: 'the agent factory',
-      description:
-        'github-native agent pipeline at charming. a github issue becomes a merged pr with no human at the keyboard. 448 of 2,624 merged prs fully agent-authored.',
-      url: 'https://charm.ing/avi/the-agent-factory-slides',
-    },
-    {
-      title: 'agent-peek',
-      description:
-        'shared context feed for coding agents. cli, mcp server, and library so one agent writes down what it found, or hands off, and the next one reads it instead of re-exploring the repo.',
-      url: 'https://github.com/akhileshrangani4/agent-peek',
-    },
-    {
-      title: 'teach anything',
-      description:
-        'open-source ai chatbots for education. used by 250+ professors across 33 universities in 15 countries. featured in the new york times.',
-      url: 'https://www.teachanything.ai/',
-    },
-    {
-      title: 'reality git',
-      description:
-        'iphone ar app that remembers where an object was and shows what moved. lidar depth, gaussian splats, and chatgpt sign-in on device.',
-      url: 'https://github.com/akhileshrangani4/reality-git',
-    },
-    {
-      title: 'the standup app',
-      description:
-        'ai-powered team dashboard. ask questions in plain english, get interactive components from linear and github.',
-      url: 'https://github.com/tambo-labs/thestandupapp',
-    },
-    {
-      title: 'gitwit sandbox',
-      description:
-        'open-source cloud ide with ai copilot, live preview, and real-time collaboration.',
-      url: 'https://gitwit.dev',
-    },
-  ];
+  const projectsData = projects;
 
   const writingData = sortedBlogs.map(blog => ({
     title: blog.metadata.title,
@@ -135,19 +74,7 @@ export default function Page() {
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Person',
-            name: userData.name,
-            url: userData.site,
-            jobTitle: 'Founding Engineer',
-            worksFor: {
-              '@type': 'Organization',
-              name: 'Charming',
-              url: 'https://usecharming.com',
-            },
-            sameAs: [userData.twitter, userData.linkedin, userData.github],
-          }),
+          __html: JSON.stringify(personJsonLd()),
         }}
       />
       <HeroSection {...heroData} />

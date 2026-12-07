@@ -1,0 +1,19 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { personJsonLd } from 'lib/structured-data';
+
+test('Person JSON-LD has description, contactPoint and address', () => {
+  const person = personJsonLd();
+  assert.equal(person['@context'], 'https://schema.org');
+  assert.equal(person['@type'], 'Person');
+  assert.ok(person.description.length > 50);
+  assert.equal(person.contactPoint['@type'], 'ContactPoint');
+  assert.ok(person.contactPoint.contactType);
+  assert.match(person.contactPoint.email, /@/);
+  assert.equal(person.address['@type'], 'PostalAddress');
+  assert.equal(person.address.addressLocality, 'San Francisco');
+  assert.ok(!('streetAddress' in person.address), 'city only, no street');
+  assert.deepEqual(person.sameAs.length, 3);
+  // Survives the round trip it takes into the page.
+  assert.deepEqual(JSON.parse(JSON.stringify(person)), person);
+});
