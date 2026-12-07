@@ -25,8 +25,7 @@ export const MCP_SERVER = {
 export const MCP_INSTRUCTIONS = `This server is the personal site of ${userData.name}, who goes by avi. Every tool is read-only and needs no authentication.
 
 - Call get_profile when you need who avi is, his current role, projects, location, or how to contact him.
-- Call search_posts to find his writing on a topic, then get_post with a slug for the full text. Cite ${userData.site}/blog/<slug> when quoting.
-- Call list_posts to browse everything he has written, newest first.`;
+- Call get_posts for his writing: with no arguments it lists every post, newest first; with a query it searches; with a slug it returns that post's full text. Cite ${userData.site}/blog/<slug> when quoting.`;
 
 const READ_ONLY = {
   readOnlyHint: true,
@@ -187,25 +186,86 @@ export function registerSiteTools(
   );
 
   server.registerTool(
-    'list_posts',
+    'get_posts',
     {
-      title: 'List blog posts',
+      title: 'Get blog posts',
       description:
-        'Every blog post on avi.mn, newest first, with slug, title, summary, date, URL, and keywords. Pass a slug to get_post for the full text.',
+        "avi's blog posts on AI agents, generative UI, and developer tools. No arguments: list every post, newest first. query: full-text search with snippets. slug: the full Markdown text of that post.",
       inputSchema: z.object({
+        slug: z
+          .string()
+          .min(1)
+          .max(200)
+          .optional()
+          .describe(
+            'Return the full text of this post, for example "i-fixed-a-bug-i-never-found". Takes precedence over query.'
+          ),
+        query: z
+          .string()
+          .min(1)
+          .max(200)
+          .optional()
+          .describe(
+            'Search titles, summaries, keywords, and body, for example "mcp oauth".'
+          ),
         limit: z
           .number()
           .int()
           .min(1)
           .max(100)
-          .default(100)
-          .describe('Maximum number of posts to return.'),
+          .optional()
+          .describe(
+            'Maximum posts to return. Defaults to 5 for a search and all posts otherwise.'
+          ),
       }),
-      outputSchema: z.object({ posts: z.array(postSummary) }),
-      annotations: { title: 'List blog posts', ...READ_ONLY },
+      outputSchema: z.object({
+        posts: z.array(
+          postSummary.extend({
+            snippet: z.string().optional(),
+            content: z.string().optional(),
+          })
+        ),
+      }),
+      annotations: { title: 'Get blog posts', ...READ_ONLY },
     },
-    async ({ limit }) => {
-      const posts = byNewest(getPosts()).slice(0, limit).map(summarize);
+    async ({ slug, query, limit }) => {
+      const all = getPosts();
+
+      if (slug) {
+        const post = all.find(p => p.slug === slug);
+        if (!post) {
+          return {
+            isError: true,
+            content: text(
+              `No post with slug "${slug}". Call get_posts with no arguments or a query to find one.`
+            ),
+          };
+        }
+        const { body } = renderMarkdown(['blog', slug], all);
+        return {
+          content: text(body),
+          structuredContent: { posts: [{ ...summarize(post), content: body }] },
+        };
+      }
+
+      if (query) {
+        const hits = searchPosts(all, query, limit ?? 5);
+        const posts = hits.map(({ score: _score, ...hit }) => hit);
+        return {
+          content: text(
+            posts.length === 0
+              ? `No posts match "${query}". Call get_posts with no arguments to see every post.`
+              : posts
+                  .map(p => `- ${p.title} [${p.slug}] ${p.url}\n  ${p.snippet}`)
+                  .join('\n')
+          ),
+          structuredContent: { posts },
+        };
+      }
+
+      const posts = byNewest(all)
+        .slice(0, limit ?? all.length)
+        .map(summarize);
       return {
         content: text(
           posts
@@ -216,79 +276,6 @@ export function registerSiteTools(
         ),
         structuredContent: { posts },
       };
-    }
-  );
-
-  server.registerTool(
-    'search_posts',
-    {
-      title: 'Search blog posts',
-      description:
-        "Full-text search over avi's blog posts (titles, summaries, keywords, and body). Returns the best matches with a snippet. Follow up with get_post for the full text.",
-      inputSchema: z.object({
-        query: z
-          .string()
-          .min(1)
-          .max(200)
-          .describe(
-            'Words to look for, for example "mcp oauth" or "hackathon".'
-          ),
-        limit: z
-          .number()
-          .int()
-          .min(1)
-          .max(20)
-          .default(5)
-          .describe('Maximum number of results.'),
-      }),
-      outputSchema: z.object({
-        results: z.array(
-          postSummary.extend({ score: z.number(), snippet: z.string() })
-        ),
-      }),
-      annotations: { title: 'Search blog posts', ...READ_ONLY },
-    },
-    async ({ query, limit }) => {
-      const results = searchPosts(getPosts(), query, limit);
-      return {
-        content: text(
-          results.length === 0
-            ? `No posts match "${query}". Call list_posts to see every post.`
-            : results
-                .map(r => `- ${r.title} [${r.slug}] ${r.url}\n  ${r.snippet}`)
-                .join('\n')
-        ),
-        structuredContent: { results },
-      };
-    }
-  );
-
-  server.registerTool(
-    'get_post',
-    {
-      title: 'Get blog post',
-      description:
-        'Full Markdown text of one blog post, with its title, summary, date, and URL. Get slugs from list_posts or search_posts.',
-      inputSchema: z.object({
-        slug: z
-          .string()
-          .min(1)
-          .max(200)
-          .describe('Post slug, for example "i-fixed-a-bug-i-never-found".'),
-      }),
-      annotations: { title: 'Get blog post', ...READ_ONLY },
-    },
-    async ({ slug }) => {
-      const { status, body } = renderMarkdown(['blog', slug], getPosts());
-      if (status !== 200) {
-        return {
-          isError: true,
-          content: text(
-            `No post with slug "${slug}". Call list_posts or search_posts to find a valid slug.`
-          ),
-        };
-      }
-      return { content: text(body) };
     }
   );
 }

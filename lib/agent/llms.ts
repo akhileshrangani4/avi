@@ -27,7 +27,7 @@ export function buildLlmsTxt(posts: MarkdownPost[]): string {
     ].join('\n'),
 
     `## MCP server`,
-    `Connect any Streamable HTTP MCP client to ${site}/mcp. No authentication. Tools: get_profile, list_posts, search_posts, get_post.`,
+    `Connect any Streamable HTTP MCP client to ${site}/mcp. No authentication. Tools: get_profile (who avi is and how to reach him) and get_posts (list, search, or read his posts).`,
     [
       `- [MCP endpoint](${site}/mcp): Streamable HTTP, stateless, read-only. Protocol versions 2026-07-28 and 2025-03-26 through 2025-11-25.`,
       `- [Server card](${site}/.well-known/mcp/server-card.json): MCP server card with the endpoint and supported protocol versions.`,

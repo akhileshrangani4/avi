@@ -57,7 +57,11 @@ async function rpcResult(res: Response) {
   return JSON.parse(json);
 }
 
-test('the official client connects and sees four read-only tools', async () => {
+function postsOf(result: { structuredContent?: unknown }) {
+  return (result.structuredContent as { posts: Record<string, any>[] }).posts;
+}
+
+test('the official client connects and sees two read-only tools', async () => {
   const client = await connect();
   assert.equal(client.getServerVersion()?.name, 'mn.avi/site');
   assert.match(
@@ -65,12 +69,7 @@ test('the official client connects and sees four read-only tools', async () => {
     /Akhilesh Rangani, who goes by avi/
   );
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map(t => t.name).sort(), [
-    'get_post',
-    'get_profile',
-    'list_posts',
-    'search_posts',
-  ]);
+  assert.deepEqual(tools.map(t => t.name).sort(), ['get_posts', 'get_profile']);
   for (const tool of tools) {
     assert.ok(
       tool.title && tool.description && tool.description.length > 40,
@@ -95,54 +94,78 @@ test('get_profile names the real person and the public contact', async () => {
   await client.close();
 });
 
-test('list_posts, search_posts and get_post work end to end', async () => {
+test('get_posts with no arguments lists every post, newest first', async () => {
   const client = await connect();
-
-  const list = await client.callTool({ name: 'list_posts', arguments: {} });
-  const listed = (list.structuredContent as any).posts;
+  const listed = postsOf(
+    await client.callTool({ name: 'get_posts', arguments: {} })
+  );
   assert.equal(listed.length, posts.length);
   assert.ok(listed[0].publishedAt >= listed[listed.length - 1].publishedAt);
+  assert.ok(
+    listed.every(p => p.content === undefined && p.snippet === undefined)
+  );
 
   const limited = await client.callTool({
-    name: 'list_posts',
+    name: 'get_posts',
     arguments: { limit: 2 },
   });
-  assert.equal((limited.structuredContent as any).posts.length, 2);
+  assert.equal(postsOf(limited).length, 2);
+  await client.close();
+});
 
-  const search = await client.callTool({
-    name: 'search_posts',
+test('get_posts with a query searches and returns snippets', async () => {
+  const client = await connect();
+  const result = await client.callTool({
+    name: 'get_posts',
     arguments: { query: 'oauth reviewer' },
   });
-  const results = (search.structuredContent as any).results;
-  assert.equal(results[0].slug, 'i-fixed-a-bug-i-never-found');
-  assert.ok(results[0].snippet.length > 0);
+  const [top] = postsOf(result);
+  assert.equal(top.slug, 'i-fixed-a-bug-i-never-found');
+  assert.ok(top.snippet.length > 0);
+  assert.equal(top.score, undefined, 'internal score stays internal');
 
-  const post = await client.callTool({
-    name: 'get_post',
-    arguments: { slug: 'i-fixed-a-bug-i-never-found' },
+  const none = await client.callTool({
+    name: 'get_posts',
+    arguments: { query: 'zzqqxx' },
   });
-  assert.ok(!post.isError);
+  assert.deepEqual(postsOf(none), []);
+  assert.match((none.content as any)[0].text, /No posts match/);
+  await client.close();
+});
+
+test('get_posts with a slug returns the full post; slug wins over query', async () => {
+  const client = await connect();
+  const result = await client.callTool({
+    name: 'get_posts',
+    arguments: { slug: 'i-fixed-a-bug-i-never-found', query: 'hackathon' },
+  });
+  assert.ok(!result.isError);
+  const [post] = postsOf(result);
+  assert.equal(post.slug, 'i-fixed-a-bug-i-never-found');
+  assert.match(post.content, /^# i fixed a bug i never found\n/);
   assert.match(
-    (post.content as any)[0].text,
+    (result.content as any)[0].text,
     /^# i fixed a bug i never found\n/
   );
 
   const missing = await client.callTool({
-    name: 'get_post',
+    name: 'get_posts',
     arguments: { slug: 'nope' },
   });
   assert.equal(missing.isError, true);
-  assert.match((missing.content as any)[0].text, /list_posts/);
+  assert.match((missing.content as any)[0].text, /get_posts/);
   await client.close();
 });
 
 test('bad tool input is rejected, not crashed on', async () => {
   const client = await connect();
-  const result = await client.callTool({
-    name: 'search_posts',
-    arguments: { query: '' },
-  });
-  assert.equal(result.isError, true);
+  for (const args of [{ query: '' }, { limit: 0 }, { slug: 5 }]) {
+    const result = await client.callTool({
+      name: 'get_posts',
+      arguments: args,
+    });
+    assert.equal(result.isError, true, JSON.stringify(args));
+  }
   await client.close();
 });
 
