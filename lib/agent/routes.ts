@@ -9,6 +9,7 @@ export const PASSTHROUGH_PREFIXES = [
   '/api',
   '/guestbook',
   '/markdown',
+  '/mcp',
   '/og',
   '/_next',
   '/_vercel',
