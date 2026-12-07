@@ -5,8 +5,10 @@ export type Segment = string | { text: string; href: string };
 
 export const hero = {
   name: "hey, i'm avi.",
+  // Shown small and muted beside the greeting: the real name behind "avi".
+  realName: 'akhilesh rangani',
   description:
-    'my real name is akhilesh rangani. software engineer and musician in san francisco. i build developer tools, AI systems, and things that ship. i also write and produce music.',
+    'software engineer and musician in san francisco. i build developer tools, AI systems, and things that ship. i also write and produce music.',
 };
 
 // One-line summary of who this site belongs to. Used by the Person JSON-LD,

@@ -47,7 +47,7 @@ function home(posts: MarkdownPost[]): string {
   return [
     `# ${userData.name} (avi)`,
     `> ${personDescription}`,
-    `${hero.name} ${hero.description}`,
+    `${hero.name} (${hero.realName}) ${hero.description}`,
     `## now`,
     workItems.map(item => `- ${segmentsToMarkdown(item.segments)}`).join('\n'),
     `## projects`,
