@@ -13,8 +13,7 @@ test('homepage markdown carries the hero, work, projects, posts and contact', ()
   assert.match(body, /^# Akhilesh Rangani \(avi\)\n/);
   assert.match(body, /Akhilesh Rangani, who goes by avi/);
   assert.match(body, /software engineer and musician in san francisco/);
-  assert.match(body, /hey, i'm akhilesh rangani\./);
-  assert.match(body, /i go by avi\./);
+  assert.match(body, /hey, i'm avi\. my real name is akhilesh rangani\./);
   assert.ok(body.includes('- x: https://x.com/akhileshrangani'));
   assert.doesNotMatch(body, /twitter/i);
   assert.match(body, /\[charming\]\(https:\/\/usecharming\.com\)/);

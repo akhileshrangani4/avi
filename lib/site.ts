@@ -4,9 +4,9 @@
 export type Segment = string | { text: string; href: string };
 
 export const hero = {
-  name: "hey, i'm akhilesh rangani.",
+  name: "hey, i'm avi.",
   description:
-    'i go by avi. software engineer and musician in san francisco. i build developer tools, AI systems, and things that ship. i also write and produce music.',
+    'my real name is akhilesh rangani. software engineer and musician in san francisco. i build developer tools, AI systems, and things that ship. i also write and produce music.',
 };
 
 // One-line summary of who this site belongs to. Used by the Person JSON-LD,

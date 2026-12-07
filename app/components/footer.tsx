@@ -8,7 +8,7 @@ export function Footer() {
         <Link
           key={link.path}
           href={link.path}
-          className="text-sm text-neutral-400 hover:text-neutral-900 dark:text-neutral-500 dark:hover:text-neutral-100"
+          className="inline-block -mx-2 -my-3 px-2 py-3 text-sm text-neutral-400 hover:text-neutral-900 dark:text-neutral-500 dark:hover:text-neutral-100"
         >
           {link.name}
         </Link>
