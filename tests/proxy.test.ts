@@ -36,32 +36,22 @@ test('passthrough routes are never rewritten', () => {
   assert.equal(run('/resume.pdf', 'text/markdown'), null);
 });
 
-test('both representations of a page vary on Accept; passthrough paths do not', () => {
-  const vary = (pathname: string, accept?: string) =>
-    proxy(
-      new NextRequest(`https://avi.mn${pathname}`, {
-        headers: accept ? { accept } : undefined,
-      })
-    ).headers.get('vary');
-  assert.equal(vary('/', 'text/markdown'), 'Accept');
-  assert.equal(vary('/', 'text/html'), 'Accept');
-  assert.equal(vary('/blog/hello-world'), 'Accept');
-  assert.equal(vary('/guestbook', 'text/html'), null);
-});
-
-test('the matcher skips internals, API routes and files', () => {
-  const [source] = config.matcher;
-  const re = new RegExp(`^${source}$`);
-  for (const path of ['/', '/about', '/blog/hello-world', '/__probe']) {
-    assert.ok(re.test(path), path);
+test('the matcher skips internals, API routes, files and non-markdown requests', () => {
+  const [{ source, has }] = config.matcher;
+  const path = new RegExp(`^${source}$`);
+  for (const p of ['/', '/about', '/blog/hello-world', '/__probe']) {
+    assert.ok(path.test(p), p);
   }
-  for (const path of [
+  for (const p of [
     '/_next/static/chunk.js',
     '/api/blog/posts',
     '/llms.txt',
     '/resume.pdf',
     '/images/home/me.jpg',
   ]) {
-    assert.ok(!re.test(path), path);
+    assert.ok(!path.test(p), p);
   }
+  const accept = new RegExp(`^${has[0].value}$`);
+  assert.ok(accept.test('text/markdown, text/html, */*'));
+  assert.ok(!accept.test('text/html,application/xhtml+xml,*/*;q=0.8'));
 });
