@@ -22,6 +22,7 @@ test('homepage markdown carries the hero, work, projects, posts and contact', ()
     assert.ok(body.includes(`https://avi.mn/blog/${post.slug}`), post.slug);
   }
   assert.match(body, /https:\/\/avi\.mn\/llms\.txt/);
+  assert.ok(body.includes('mailto:hi@avi.mn'));
   assert.doesNotMatch(body, /<[a-z]/i, 'no HTML in the markdown');
 });
 

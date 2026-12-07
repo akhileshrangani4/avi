@@ -76,3 +76,15 @@ test('shouldServeMarkdown', () => {
   assert.equal(shouldServeMarkdown('/resume.pdf'), false);
   assert.equal(shouldServeMarkdown('/ogre'), true);
 });
+
+test('every footer link points at a real page', async () => {
+  const { footerLinks } = await import('lib/site');
+  const pages = new Set(routes('page.tsx').map(p => '/' + p));
+  assert.ok(footerLinks.length >= 3);
+  for (const link of footerLinks) {
+    assert.ok(
+      pages.has(link.path),
+      `${link.path} has no app${link.path}/page.tsx`
+    );
+  }
+});

@@ -22,3 +22,12 @@ test('Person JSON-LD has description, contactPoint and address', () => {
   // Survives the round trip it takes into the page.
   assert.deepEqual(JSON.parse(JSON.stringify(person)), person);
 });
+
+test('public email is hi@avi.mn; the admin login email stays separate', async () => {
+  const { userData } = await import('lib/data');
+  const person = personJsonLd();
+  assert.equal(userData.email, 'hi@avi.mn');
+  assert.equal(person.email, 'hi@avi.mn');
+  assert.equal(person.contactPoint.email, 'hi@avi.mn');
+  assert.ok(!JSON.stringify(person).includes(userData.adminEmail));
+});

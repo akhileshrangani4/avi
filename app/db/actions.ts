@@ -49,7 +49,7 @@ export async function deleteGuestbookEntries(selectedEntries: string[]) {
   let session = await getSession();
   let email = session.user?.email as string;
 
-  if (email !== userData.email) {
+  if (email !== userData.adminEmail) {
     throw new Error('Unauthorized');
   }
 
@@ -94,7 +94,7 @@ export async function deleteComment(commentId: string, slug: string) {
   let session = await getSession();
   let email = session.user?.email as string;
 
-  if (email !== userData.email) {
+  if (email !== userData.adminEmail) {
     throw new Error('Unauthorized');
   }
 

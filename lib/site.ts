@@ -97,3 +97,11 @@ export function segmentsToMarkdown(segments: Segment[]): string {
     .map(s => (typeof s === 'string' ? s : `[${s.text}](${s.href})`))
     .join('');
 }
+
+// Site-wide footer links. The trust pages need a crawlable link from every
+// page, not just the sitemap.
+export const footerLinks = [
+  { name: 'about', path: '/about' },
+  { name: 'contact', path: '/contact' },
+  { name: 'privacy', path: '/privacy' },
+];

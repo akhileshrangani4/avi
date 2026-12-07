@@ -24,7 +24,7 @@ export default function Comments({ slug }: { slug: string }) {
 async function CommentSection({ slug }: { slug: string }) {
   let session = await auth();
   let comments = await getComments(slug);
-  let isAdmin = session?.user?.email === userData.email;
+  let isAdmin = session?.user?.email === userData.adminEmail;
 
   return (
     <>
