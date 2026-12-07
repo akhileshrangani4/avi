@@ -40,7 +40,7 @@ const contact: StaticPage = {
   title: 'contact',
   description:
     'How to reach Akhilesh Rangani (avi): email, a booking link, and social profiles.',
-  body: `the best way to reach me is email. i read everything that lands there, and i usually reply within a couple of days.
+  body: `the best way to reach me is email. i read everything that lands there.
 
 ## email
 
@@ -50,17 +50,13 @@ good reasons to write: a role or project you think i'd be a fit for, a question 
 
 ## book a call
 
-if you'd rather talk live, [pick a time on my calendar](/calendar). thirty minutes is usually plenty.
+if you'd rather talk live, [pick a time on my calendar](/calendar).
 
 ## elsewhere
 
-- github: [akhileshrangani4](${userData.github}). issues and pull requests on my repos are the fastest way to report a bug in my code.
+- github: [akhileshrangani4](${userData.github}). to report a bug in my code, open an issue on the repo.
 - twitter: [@akhileshrangani](${userData.twitter})
-- linkedin: [akhileshrangani](${userData.linkedin})
-
-## what i can't help with
-
-i don't do unpaid spec work, and i can't answer support questions for products i don't work on. for anything about charming, go through charming's own support channels so it reaches the whole team.`,
+- linkedin: [akhileshrangani](${userData.linkedin})`,
 };
 
 const privacy: StaticPage = {
@@ -80,7 +76,7 @@ each blog post also keeps a view count in a database. it stores the post slug an
 
 ## guestbook and comments
 
-to sign the [guestbook](/guestbook) or comment on a post, you sign in with github. the site then stores your github display name, your email address, what you wrote, and when you wrote it. your name and message are shown publicly. your email is not shown; it's kept so i can tie entries to an account and remove spam. signing in sets a session cookie so the site remembers you are signed in. if you never sign in, no cookie is set.
+to sign the [guestbook](/guestbook) or comment on a post, you sign in with github. the site then stores your github display name, your email address, what you wrote, and when you wrote it. your name and message are shown publicly. your email is stored with the entry but never shown on the site. signing in sets a session cookie so the site remembers you are signed in. if you never sign in, no cookie is set.
 
 ## local storage
 
