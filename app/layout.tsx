@@ -5,6 +5,7 @@ import { GeistSans } from 'geist/font/sans';
 import { userData } from 'lib/data';
 import { cn } from 'lib/utils';
 import type { Metadata } from 'next';
+import { Footer } from './components/footer';
 import { Navbar } from './components/nav';
 import './globals.css';
 
@@ -75,6 +76,7 @@ export default function RootLayout({
         <main className="flex-auto min-w-0 flex flex-col">
           <Navbar />
           {children}
+          <Footer />
           <Analytics />
           <SpeedInsights />
         </main>

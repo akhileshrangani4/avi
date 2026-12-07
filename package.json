@@ -7,6 +7,7 @@
     "build": "npm run build:resume && next build",
     "build-only": "next build",
     "start": "next start",
+    "test": "node --import ./tests/register.mjs --test 'tests/**/*.test.ts'",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css,scss,yaml,yml}\"",
     "prettier-check": "prettier --check ."
   },

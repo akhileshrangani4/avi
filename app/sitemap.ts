@@ -1,6 +1,6 @@
 import { getBlogPosts } from 'app/db/blog';
 import { userData } from 'lib/data';
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const today = new Date().toISOString().split('T')[0];
@@ -37,6 +37,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.5,
     },
+    ...['about', 'contact', 'privacy'].map(page => ({
+      url: `${userData.site}/${page}`,
+      lastModified: today,
+      changeFrequency: 'monthly' as const,
+      priority: 0.5,
+    })),
     {
       url: `${userData.site}/llms.txt`,
       lastModified: today,
