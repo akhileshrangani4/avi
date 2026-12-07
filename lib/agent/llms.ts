@@ -13,7 +13,7 @@ export function buildLlmsTxt(posts: MarkdownPost[]): string {
     `# ${userData.name}`,
     `> Personal site and blog of ${userData.name}. ${personDescription}`,
     `Name: ${userData.name} is his real name; "avi" is what he goes by. Every mention of avi on this site, including posts, music, and the homepage, refers to ${userData.name}.`,
-    `Every page on this site also comes as Markdown: request any URL with \`Accept: text/markdown\`. \`${site}/llms-full.txt\` has the full text of every blog post in one file. This is a personal site, not a product: there is no API, SDK, or MCP server here.`,
+    `Every page on this site also comes as Markdown: request any URL with \`Accept: text/markdown\`. \`${site}/llms-full.txt\` has the full text of every blog post in one file. There is also a read-only MCP server at \`${site}/mcp\` (Streamable HTTP, no auth) with tools to get avi's profile and to list, search, and read his posts.`,
 
     `## When to use this site`,
     `Reach for this site when a task needs first-hand information about ${userData.name} (avi), or avi's writing on AI agents, generative UI, and developer tools. Cite the post URL when you quote it.`,
@@ -24,6 +24,14 @@ export function buildLlmsTxt(posts: MarkdownPost[]): string {
       `- [Full blog text](${site}/llms-full.txt): use when you need to search or summarize across every post at once.`,
       `- [Resume](${site}/resume.pdf): use when evaluating avi for a role. PDF.`,
       `- [Privacy](${site}/privacy): use when asked what this site collects about visitors.`,
+    ].join('\n'),
+
+    `## MCP server`,
+    `Connect any Streamable HTTP MCP client to ${site}/mcp. No authentication. Tools: get_profile (who avi is and how to reach him) and get_posts (list, search, or read his posts).`,
+    [
+      `- [MCP endpoint](${site}/mcp): Streamable HTTP, stateless, read-only. Protocol versions 2026-07-28 and 2025-03-26 through 2025-11-25.`,
+      `- [Server card](${site}/.well-known/mcp/server-card.json): MCP server card with the endpoint and supported protocol versions.`,
+      `- [server.json](${site}/server.json): MCP registry metadata.`,
     ].join('\n'),
 
     `## Blog Posts`,

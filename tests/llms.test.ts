@@ -53,3 +53,16 @@ test('states the real name and that avi is the same person', () => {
     /Every mention of avi on this site.*refers to Akhilesh Rangani/
   );
 });
+
+test('advertises the MCP server and its discovery documents', () => {
+  const section = txt.split(/^## /m).find(s => s.startsWith('MCP server'));
+  assert.ok(section, 'MCP server section exists');
+  assert.ok(section.includes('(https://avi.mn/mcp)'));
+  assert.ok(
+    section.includes('(https://avi.mn/.well-known/mcp/server-card.json)')
+  );
+  assert.doesNotMatch(txt, /no API, SDK, or MCP server/);
+  assert.match(section, /get_profile/);
+  assert.match(section, /get_posts/);
+  assert.doesNotMatch(txt, /list_posts|search_posts|get_post\b/);
+});
