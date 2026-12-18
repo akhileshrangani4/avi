@@ -41,27 +41,27 @@ Full-stack engineer who builds \textbf{SDKs}, \textbf{CLIs}, \textbf{sandboxed a
 
 \textbf{Founding Engineer} (prev. Intern) $|$ \textbf{\href{https://usecharming.com}{Charming} (formerly \href{https://tambo.co}{Tambo})} $|$ Remote \hfill Mar 2025 -- Present
 \begin{itemize}
-    \item \textbf{Built the Tambo CLI and component library from the ground up}: device \textbf{auth} with atomic code claiming, \textbf{framework detection}, a a non-interactive mode for \textbf{AI agents}, \textbf{streaming} prop rendering, and \textbf{tool execution} with error recovery. Core contributor to an \textbf{open-source SDK} with \textbf{3,800+ users} and \textbf{11k+ stars}.
+    \item \textbf{Built the Tambo CLI and component library}: device \textbf{auth}, \textbf{framework detection}, a non-interactive mode for \textbf{AI agents}, \textbf{streaming} prop rendering, and \textbf{tool execution}. Core contributor to an \textbf{open-source SDK} with \textbf{3,800+ users} and \textbf{11k+ stars}.
     \item Owned the \textbf{app runtime} at Charming: moved execution onto a \textbf{workerd} sandbox, wrote the \textbf{sandbox-escape} suite, and shipped a sealed \textbf{secret store} with \textbf{key rotation}, per-host \textbf{egress allowlists}, and \textbf{custom domains} with per-visitor isolation.
-    \item Owned the \textbf{agent surface}: a \textbf{31-tool MCP server} with full \textbf{OAuth} (dynamic client registration, path-scoped resource metadata, cross-origin login proxy), refactored from \textbf{3,023 to 495 lines} behind an integration oracle, with a \textbf{CI} gate that flags every contract change for resubmission.
-    \item Rebuilt first-run onboarding around a connect wizard and instrumented the funnel in \textbf{PostHog}, taking \textbf{signup-to-first-app conversion from 17\% to 25\%} and cutting median time to first app to under 20 minutes. Shipped the \textbf{pricing} rail with per-app rate limits and sped up \textbf{CI} by caching docs-drift and MCP-contract checks through Turbo.
+    \item Owned \textbf{connectors}, the top ask from weekly \textbf{user calls}: versioned per-route connector imports, \textbf{per-function permissions} bound to a code digest that resets on change, and \textbf{managed OAuth} across \textbf{121 services} and \textbf{11k+ tools}.
+    \item Owned the \textbf{agent surface}: a \textbf{31-tool MCP server} with full \textbf{OAuth} (dynamic client registration, path-scoped resource metadata, cross-origin login proxy), refactored from \textbf{3,023 to 495 lines} behind an integration oracle, with a \textbf{CI} contract gate. Led a one-way \textbf{Better Auth} OAuth migration with a compatibility shim that kept \textbf{250 Claude clients} signed in.
+    \item Rebuilt first-run onboarding from \textbf{session recordings} and user feedback, instrumented the funnel in \textbf{PostHog}, and took \textbf{signup-to-first-app conversion from 17\% to 25\%}, cutting median time to first app to under 20 minutes. Shipped \textbf{Stripe billing}.
 \end{itemize}
 
 \vspace{1pt}
 \textbf{Research Assistant in AI} $|$ \textbf{\href{https://gwdhi.org/student-spotlight-akhilesh-rangani/}{George Washington University}} $|$ Washington, DC \hfill May 2024 -- Dec 2025
 \begin{itemize}
-    \item \textbf{Built Teach Anything from scratch}: \textbf{open-source RAG platform} for professors to upload course materials and spin up \textbf{AI chatbots}. Grew to \textbf{250+ professors}, featured in the \textbf{\href{https://www.nytimes.com/2026/01/17/nyregion/ai-college-classes.html}{New York Times}}.
-    \item Implemented the \textbf{RAG pipeline} with \textbf{pgvector} for \textbf{semantic search}, iterating through 5+ \textbf{chunking strategies} to improve retrieval. Served open \textbf{LLMs} (Llama 3.3 70B, Mistral Large, Qwen 2.5 72B) via OpenRouter with \textbf{streaming} responses on the \textbf{AI SDK}, \textbf{async file processing} on Upstash QStash, and \textbf{Redis} rate limiting.
-    \item Designed the \textbf{multi-tenant architecture}: professor approval workflows, domain-based \textbf{access control}, and \textbf{usage analytics}.
+    \item \textbf{Built Teach Anything from scratch}: \textbf{open-source RAG platform} where professors turn course materials into \textbf{AI chatbots}. Rebuilt v2 in \textbf{3.5 weeks}; grew to \textbf{380+ professors} in \textbf{25 countries} with \textbf{300+ chatbots}, featured in the \textbf{\href{https://www.nytimes.com/2026/01/17/nyregion/ai-college-classes.html}{New York Times}}.
+    \item Built the \textbf{ingestion pipeline} behind \textbf{4,300+ course files}: direct-to-storage uploads, \textbf{async processing} on Upstash QStash with retries and progress tracking, and \textbf{pgvector} semantic search with \textbf{streaming} answers on the \textbf{AI SDK} and \textbf{Redis} rate limiting.
+    \item Designed the \textbf{multi-tenant architecture}: professor approval workflows, domain-based \textbf{access control}, \textbf{embeddable} chatbots for course sites, and \textbf{usage analytics} across \textbf{\textasciitilde7,000 conversations} and \textbf{51k messages}.
 \end{itemize}
 
 \vspace{1pt}
 \textbf{Software Engineer} $|$ \textbf{\href{https://gitwit.dev}{GitWit}} $|$ Remote \hfill Apr 2024 -- Dec 2025
 \begin{itemize}
-    \item Core engineer on Sandbox, an \textbf{open-source cloud IDE} with \textbf{AI copilot} and \textbf{real-time collaboration}. Built \textbf{Monaco editor} integration, file system, syntax highlighting, and code diffs on \textbf{E2B} sandboxes.
-    \item \textbf{Built the AI copilot}: a \textbf{streaming multi-step tool-calling} loop across four providers (\textbf{Anthropic}, \textbf{OpenAI}, \textbf{OpenRouter}, \textbf{Bedrock}), with diff markers rendered as \textbf{inline visual diffs} in the editor, cancellable generations, and per-user \textbf{API keys} sealed with \textbf{AES-256-GCM}.
-    \item Built \textbf{one-click deploys} via Dokku, \textbf{WebSocket} terminals, and templates for 5 frameworks. Re-architected the AI package into a \textbf{provider-agnostic} wrapper, moved its endpoints onto \textbf{Hono}, and restructured the repo into a \textbf{Turborepo monorepo}.
-    \item Owned \textbf{platform reliability}: \textbf{socket} stability, \textbf{GitHub OAuth}, \textbf{Clerk SSR}, and dashboard performance.
+    \item Core engineer on Sandbox, an \textbf{open-source cloud IDE} with an \textbf{AI copilot} on \textbf{E2B} sandboxes. Built \textbf{Monaco editor} integration, the file system, per-language run commands, \textbf{WebSocket} terminals, and \textbf{one-click deploys} via Dokku.
+    \item \textbf{Built the AI copilot}: chat with \textbf{multi-file context}, an \textbf{Apply} button with \textbf{inline diffs}, and a multi-provider \textbf{streaming tool-calling} loop with per-user \textbf{API keys} sealed with \textbf{AES-256-GCM}.
+    \item Re-architected the AI package into a \textbf{provider-agnostic} wrapper on AI SDK v6, moved its endpoints onto \textbf{Hono}, restructured the repo into a \textbf{Turborepo monorepo}, added \textbf{GitHub} integration, and set up CI with separate e2e tests.
 \end{itemize}
 
 \vspace{1pt}
@@ -74,26 +74,27 @@ Full-stack engineer who builds \textbf{SDKs}, \textbf{CLIs}, \textbf{sandboxed a
 % ===== PROJECTS =====
 \section{Projects}
 
-\textbf{\href{https://charm.ing/avi/the-agent-factory-slides}{The Agent Factory}} -- GitHub-native agent pipeline $|$ \textit{Charming}
+\textbf{\href{https://useheel.dev}{heel}} -- Intent-based access control for AI agents $|$ \textit{open source, in progress, 740 npm downloads/week}
 \begin{itemize}
-    \item Built a pipeline where a \textbf{GitHub issue becomes a merged PR with no human at the keyboard}: no orchestrator, because \textbf{GitHub is the runtime and the memory}. Stateless \textbf{headless Claude Code} jobs in \textbf{CI} read state from labels and reviews on wake and write it back on exit. \textbf{448 of 2,624 merged PRs fully agent-authored} over 22 weeks with 3 engineers.
-    \item Added the circuit breakers that make it safe to leave running (3-attempt cap, size and path gates, no self-editing of workflows), surfaced each agent's final message, persisted run logs, and made cancelled runs report distinctly rather than as failures.
+    \item Gateway between agents and everything they touch (\textbf{MCP servers}, HTTP APIs, CLIs): holds the \textbf{credentials} and checks every call against \textbf{YAML rules on its real arguments} (who an email goes to, which repo, how many deletes this run). Rules decide, never a model. Risky calls wait for a \textbf{passkey} approval on the owner's phone.
+    \item \textbf{Red-teamed} it with attacker agents and replayed real public agent incidents as \textbf{e2e tests}.
+\end{itemize}
+
+\textbf{\href{https://github.com/akhileshrangani4/agent-peek}{agent-peek}} -- Shared context feed for coding agents $|$ \textit{open source, \textbf{500 npm downloads/week}}
+\begin{itemize}
+    \item \textbf{CLI, MCP server, and TypeScript library} giving local agents a typed, \textbf{token-budgeted} feed of findings, warnings, intents, and \textbf{handoffs}, each with its own TTL. A session out of context hands off state and next actions; the next agent reads a ranked cursor-based delta instead of re-exploring the repo. \textbf{8 read-only adapters} for different coding agents.
 \end{itemize}
 
 \textbf{\href{https://github.com/akhileshrangani4/teachanything}{Teach Anything}} -- Open-source course chatbots $|$ \textit{maintainer, 2024 -- Present}
 \begin{itemize}
     \item Rebuilt retrieval as \textbf{agentic hybrid search} (vector, Postgres FTS, and trigram fused by \textbf{reciprocal rank fusion}) with page-level citations, cutting a chat turn from \textbf{two embeddings and two LLM round trips to one of each} and running the retrievers concurrently. Added a \textbf{crawler} with stuck-crawl recovery and multilingual \textbf{voice input} on Whisper.
-    \item Shipped a \textbf{quiz engine} on the \textbf{AI SDK} transport that salvages token-truncated and text-leaked model output instead of failing, plus session-level \textbf{analytics}. In use at \textbf{33 universities across 15 countries}.
+    \item Shipped a \textbf{quiz engine} on the \textbf{AI SDK} transport that salvages token-truncated and text-leaked model output instead of failing, and a \textbf{vision} pass that reads scanned PDFs and diagrams.
 \end{itemize}
 
-\textbf{\href{https://github.com/akhileshrangani4/agent-peek}{agent-peek}} -- Shared context feed for coding agents $|$ \textit{open source, \textbf{500 npm downloads/week}}
+\textbf{\href{https://charm.ing/avi/the-agent-factory-slides}{The Agent Factory}} -- GitHub-native agent pipeline $|$ \textit{Charming}
 \begin{itemize}
-    \item \textbf{CLI, MCP server, and TypeScript library} giving local agents a typed, \textbf{token-budgeted} feed of findings, warnings, intents, and \textbf{handoffs}, each with its own TTL. A session out of context hands off state and next actions; the next agent reads a ranked cursor-based delta instead of re-exploring the repo. \textbf{8 read-only adapters} across Claude Code, Codex, Copilot, Gemini and tmux.
-\end{itemize}
-
-\textbf{\href{https://github.com/akhileshrangani4/reality-git}{Reality Git}} -- iPhone AR object memory $|$ \textit{Swift, ARKit, LiDAR}
-\begin{itemize}
-    \item Native \textbf{Swift} app that remembers where an object was and shows what moved: \textbf{LiDAR} depth inside a vision model's outline becomes an immutable surface, drawn as \textbf{Gaussian splats} in \textbf{RealityKit} and diffed against the live position. Signs in with \textbf{ChatGPT} on-device (Keychain, token refresh, no API key or server), tracks at \textbf{30 Hz}, and cut first-result processing \textbf{121ms to 30ms}.
+    \item Built a pipeline where a \textbf{GitHub issue becomes a merged PR with no human at the keyboard}: no orchestrator, because \textbf{GitHub is the runtime and the memory}. Stateless \textbf{headless Claude Code} jobs in \textbf{CI} read state from labels and reviews on wake and write it back on exit. \textbf{448 of 2,624 merged PRs fully agent-authored} over 22 weeks with 3 engineers.
+    \item Added the circuit breakers that make it safe to leave running: a 3-attempt cap, size and path gates, and no self-editing of workflows.
 \end{itemize}
 
 \textbf{\href{https://github.com/tambo-labs/thestandupapp}{The Standup App}} -- AI-powered team dashboard
